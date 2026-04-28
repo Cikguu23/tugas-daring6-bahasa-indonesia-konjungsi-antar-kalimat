@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Daring Bahasa Indonesia</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --wattle: #ccda47;
+    --wattle-light: #e3ec8f;
+    --wattle-dark: #a8b83a;
+    --bottle: #0a3625;
+    --bottle-light: #15533b;
+    --bottle-dark: #06241a;
+    --cream: #fdfaf0;
+  }
+  html, body { height: 100%; width: 100%; margin: 0; }
+  body {
+    font-family: 'Urbanist', sans-serif;
+    background: var(--cream);
+    color: var(--bottle);
+    overflow-x: hidden;
+  }
+  .font-senja { font-family: 'Urbanist', sans-serif; font-weight: 800; letter-spacing: 0.5px; }
+  .font-materi { font-family: 'Urbanist', sans-serif; font-weight: 500; }
+  .font-hand { font-family: 'Urbanist', sans-serif; font-weight: 600; }
+
+  /* Dashboard background */
+  .bg-dashboard {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(204, 218, 71, 0.25) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(204, 218, 71, 0.2) 0%, transparent 45%),
+      linear-gradient(135deg, #0a3625 0%, #15533b 50%, #0a3625 100%);
+  }
+
+  /* Paper notebook effect */
+  .paper {
+    background-color: #fdfaf0;
+    background-image:
+      linear-gradient(var(--wattle-light) 1px, transparent 1px);
+    background-size: 100% 32px;
+    position: relative;
+  }
+  .paper::before {
+    content: '';
+    position: absolute;
+    left: 40px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e89a9a;
+    opacity: 0.5;
+  }
+
+  /* Floating dots pattern */
+  .dot-pattern {
+    background-image: radial-gradient(circle, var(--wattle) 2px, transparent 2px);
+    background-size: 30px 30px;
+  }
+
+  /* Animations */
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+  }
+  @keyframes floaty2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(-4deg); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes blink-strong {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      text-shadow: 0 0 0 rgba(204, 218, 71, 0);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.03);
+      text-shadow: 0 0 20px rgba(204, 218, 71, 0.8);
+    }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(204, 218, 71, 0.7); }
+    50% { box-shadow: 0 0 0 15px rgba(204, 218, 71, 0); }
+  }
+  @keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .float-1 { animation: floaty 4s ease-in-out infinite; }
+  .float-2 { animation: floaty2 5s ease-in-out infinite; }
+  .float-3 { animation: floaty 6s ease-in-out infinite 1s; }
+  .spin-slow { animation: spin-slow 20s linear infinite; }
+  .blink-instruction {
+    animation: blink-strong 1.2s ease-in-out infinite;
+  }
+  .pulse-btn { animation: pulse-glow 2s infinite; }
+  .bounce-in { animation: bounce-in 0.6s ease-out; }
+  .slide-up { animation: slide-up 0.5s ease-out both; }
+  .wiggle { animation: wiggle 2s ease-in-out infinite; }
+
+  /* Custom button */
+  .btn-wattle {
+    background: linear-gradient(135deg, var(--wattle) 0%, var(--wattle-dark) 100%);
+    color: var(--bottle);
+    border: 3px solid var(--bottle);
+    box-shadow: 6px 6px 0 var(--bottle);
+    transition: all 0.2s;
+  }
+  .btn-wattle:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--bottle);
+  }
+  .btn-wattle:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--bottle);
+  }
+  .btn-bottle {
+    background: linear-gradient(135deg, var(--bottle) 0%, var(--bottle-light) 100%);
+    color: var(--wattle);
+    border: 3px solid var(--bottle);
+    box-shadow: 6px 6px 0 var(--wattle-dark);
+    transition: all 0.2s;
+  }
+  .btn-bottle:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--wattle-dark);
+  }
+
+  .card-shadow {
+    box-shadow: 8px 8px 0 var(--bottle);
+    border: 3px solid var(--bottle);
+  }
+  .card-shadow-wattle {
+    box-shadow: 8px 8px 0 var(--wattle);
+    border: 3px solid var(--bottle);
+  }
+
+  /* Hide scrollbar but keep scrolling */
+  .screen { display: none; }
+  .screen.active { display: block; animation: slide-up 0.4s ease-out; }
+
+  .option-btn {
+    transition: all 0.2s;
+    border: 3px solid var(--bottle);
+  }
+  .option-btn:hover:not(.selected):not(.correct):not(.wrong) {
+    background: var(--wattle-light);
+    transform: translateX(6px);
+  }
+  .option-btn.selected {
+    background: var(--wattle);
+    transform: translateX(6px);
+  }
+  .option-btn.correct {
+    background: #86efac;
+    border-color: #166534;
+  }
+  .option-btn.wrong {
+    background: #fca5a5;
+    border-color: #991b1b;
+  }
+
+  input[type="text"].answer-input {
+    border: none;
+    border-bottom: 3px dashed var(--bottle);
+    background: transparent;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 1.25rem;
+    padding: 4px 8px;
+    outline: none;
+    width: 100%;
+    color: var(--bottle);
+  }
+  input[type="text"].answer-input:focus {
+    border-bottom-color: var(--wattle-dark);
+    background: rgba(204, 218, 71, 0.15);
+  }
+  input[type="text"].answer-input.correct {
+    border-bottom-color: #166534;
+    background: rgba(134, 239, 172, 0.3);
+  }
+  input[type="text"].answer-input.wrong {
+    border-bottom-color: #991b1b;
+    background: rgba(252, 165, 165, 0.3);
+  }
+
+  .tape {
+    position: absolute;
+    width: 100px;
+    height: 28px;
+    background: rgba(204, 218, 71, 0.7);
+    transform: rotate(-4deg);
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .story-panel {
+    background: white;
+    border: 3px solid var(--bottle);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Scroll snap for scene */
+  .scene-bg {
+    background:
+      linear-gradient(to bottom, #87ceeb 0%, #b5e3f7 60%, #c8e6c9 60%, #a5d6a7 100%);
+  }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <main id="app" class="h-full w-full relative"><!-- ================= DASHBOARD ================= -->
+   <section id="screen-dashboard" class="screen active h-full w-full bg-dashboard relative overflow-auto"><!-- Decorative floating elements -->
+    <div class="absolute top-10 left-10 float-1 opacity-90 pointer-events-none">
+     <svg width="80" height="80" viewbox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="#ccda47" opacity="0.3" />
+     </svg>
+    </div>
+    <div class="absolute top-20 right-16 float-2 opacity-70 pointer-events-none"><i data-lucide="book-open" style="width:60px;height:60px;color:#ccda47;"></i>
+    </div>
+    <div class="absolute bottom-20 left-20 float-3 opacity-80 pointer-events-none"><i data-lucide="pen-tool" style="width:50px;height:50px;color:#ccda47;"></i>
+    </div>
+    <div class="absolute bottom-32 right-24 float-1 opacity-70 pointer-events-none"><i data-lucide="graduation-cap" style="width:70px;height:70px;color:#ccda47;"></i>
+    </div>
+    <div class="absolute top-1/3 right-1/4 spin-slow opacity-30 pointer-events-none">
+     <svg width="100" height="100" viewbox="0 0 100 100"><polygon points="50,5 61,39 95,39 68,59 79,93 50,73 21,93 32,59 5,39 39,39" fill="#ccda47" />
+     </svg>
+    </div>
+    <div class="min-h-full w-full flex items-center justify-center p-6 py-12">
+     <div class="max-w-5xl w-full"><!-- Header badge -->
+      <div class="flex justify-center mb-6 bounce-in">
+       <div class="bg-[#ccda47] text-[#0a3625] px-6 py-2 rounded-full border-4 border-[#0a3625] font-senja text-2xl shadow-lg wiggle">
+        ✨ Kelas 4 SD ✨
+       </div>
+      </div><!-- Main card -->
+      <div class="bg-[#fdfaf0] rounded-3xl p-8 md:p-12 card-shadow-wattle relative slide-up"><!-- Tape decorations -->
+       <div class="tape" style="top:-14px; left:15%;"></div>
+       <div class="tape" style="top:-14px; right:15%; transform:rotate(4deg);"></div><!-- Computer illustration -->
+       <div class="flex justify-center mb-6">
+        <div class="relative float-1"><!-- Computer SVG -->
+         <svg width="180" height="160" viewbox="0 0 200 180" xmlns="http://www.w3.org/2000/svg"><!-- Monitor body --> <rect x="15" y="15" width="170" height="115" rx="8" fill="#0a3625" stroke="#0a3625" stroke-width="3" /> <rect x="22" y="22" width="156" height="100" rx="3" fill="#ccda47" /> <!-- Screen content --> <text x="100" y="55" text-anchor="middle" font-family="Patrick Hand" font-size="22" font-weight="bold" fill="#0a3625">
+           ABC
+          </text> <text x="100" y="85" text-anchor="middle" font-family="Patrick Hand" font-size="18" fill="#0a3625">
+           Bahasa
+          </text> <text x="100" y="108" text-anchor="middle" font-family="Patrick Hand" font-size="18" fill="#0a3625">
+           Indonesia
+          </text> <!-- Stand --> <rect x="85" y="130" width="30" height="20" fill="#0a3625" /> <rect x="60" y="148" width="80" height="8" rx="4" fill="#0a3625" /> <!-- Stars --> <text x="35" y="42" font-size="12" fill="#0a3625">
+           ★
+          </text> <text x="160" y="105" font-size="10" fill="#0a3625">
+           ✦
+          </text>
+         </svg><!-- Small book near computer -->
+         <div class="absolute -right-8 -bottom-2 float-2">
+          <svg width="55" height="55" viewbox="0 0 60 60"><rect x="8" y="10" width="44" height="42" rx="3" fill="#ccda47" stroke="#0a3625" stroke-width="3" /> <line x1="30" y1="10" x2="30" y2="52" stroke="#0a3625" stroke-width="2" /> <line x1="14" y1="22" x2="26" y2="22" stroke="#0a3625" stroke-width="1.5" /> <line x1="14" y1="30" x2="26" y2="30" stroke="#0a3625" stroke-width="1.5" /> <line x1="34" y1="22" x2="46" y2="22" stroke="#0a3625" stroke-width="1.5" /> <line x1="34" y1="30" x2="46" y2="30" stroke="#0a3625" stroke-width="1.5" />
+          </svg>
+         </div><!-- Pencil -->
+         <div class="absolute -left-10 top-4 float-3">
+          <svg width="45" height="45" viewbox="0 0 50 50" style="transform: rotate(-20deg);"><rect x="8" y="20" width="30" height="10" fill="#ccda47" stroke="#0a3625" stroke-width="2" /> <polygon points="38,20 48,25 38,30" fill="#fdfaf0" stroke="#0a3625" stroke-width="2" /> <polygon points="46,24 48,25 46,26" fill="#0a3625" /> <rect x="2" y="20" width="6" height="10" fill="#e89a9a" stroke="#0a3625" stroke-width="2" />
+          </svg>
+         </div>
+        </div>
+       </div><!-- Welcome text -->
+       <h1 id="welcome-title" class="font-senja text-center text-4xl md:text-6xl text-[#0a3625] mb-2">Selamat Datang di</h1>
+       <h2 id="task-number" class="font-senja text-center text-3xl md:text-5xl text-[#0a3625] mb-4">Tugas Daring 6</h2>
+       <div class="flex justify-center mb-6">
+        <div id="task-date" class="font-hand bg-[#0a3625] text-[#ccda47] px-6 py-2 rounded-full text-xl md:text-2xl border-2 border-[#ccda47]">
+         📅 Selasa, 28 April 2026
+        </div>
+       </div><!-- Subject info -->
+       <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <div class="bg-[#ccda47] border-2 border-[#0a3625] px-4 py-2 rounded-xl font-hand text-lg text-[#0a3625]">
+         📚 <span id="subject-label">Bahasa Indonesia</span>
+        </div>
+        <div class="bg-[#ccda47] border-2 border-[#0a3625] px-4 py-2 rounded-xl font-hand text-lg text-[#0a3625]">
+         📖 <span id="chapter-label">Bab: Asal-Usul</span>
+        </div>
+        <div class="bg-[#ccda47] border-2 border-[#0a3625] px-4 py-2 rounded-xl font-hand text-lg text-[#0a3625]">
+         ✏️ Konjungsi Antarkalimat
+        </div>
+       </div><!-- Start button -->
+       <div class="flex justify-center"><button id="btn-start" class="btn-wattle font-senja text-3xl md:text-4xl px-12 py-4 rounded-2xl pulse-btn flex items-center gap-3"> <i data-lucide="rocket" style="width:32px;height:32px;"></i> <span id="start-button-text">Ayo Mulai</span> <i data-lucide="sparkles" style="width:32px;height:32px;"></i> </button>
+       </div>
+      </div><!-- Bottom footer -->
+      <div class="text-center mt-6 font-hand text-[#ccda47] text-lg opacity-80">
+       Siap belajar dengan gembira hari ini! 🌟
+      </div>
+     </div>
+    </div>
+   </section><!-- ================= BERANDA ================= -->
+   <section id="screen-beranda" class="screen h-full w-full overflow-auto" style="background: var(--cream);"><!-- dotted pattern -->
+    <div class="absolute inset-0 dot-pattern opacity-20 pointer-events-none"></div>
+    <div class="relative min-h-full w-full p-6 py-10"><!-- Top bar -->
+     <div class="max-w-5xl mx-auto flex items-center justify-between mb-8"><button class="nav-home btn-wattle font-hand text-lg px-4 py-2 rounded-xl flex items-center gap-2"> <i data-lucide="home" style="width:20px;height:20px;"></i> Dashboard </button>
+      <div class="font-senja text-2xl md:text-3xl text-[#0a3625]">
+       🏠 Beranda Belajar
+      </div>
+     </div>
+     <div class="max-w-5xl mx-auto">
+      <h2 class="font-senja text-center text-4xl md:text-5xl text-[#0a3625] mb-2">Halo, Anak Hebat! 👋</h2>
+      <p class="font-materi text-center text-xl text-[#0a3625] mb-10">Pilih salah satu menu di bawah ini untuk memulai petualangan belajarmu!</p><!-- Two menus -->
+      <div class="grid md:grid-cols-2 gap-8"><!-- Materi card --> <button id="btn-materi" class="bg-[#ccda47] rounded-3xl p-8 card-shadow text-left group relative overflow-hidden transition-transform hover:-translate-y-2">
+        <div class="absolute -top-6 -right-6 w-32 h-32 bg-[#0a3625] rounded-full opacity-10"></div>
+        <div class="relative">
+         <div class="w-20 h-20 bg-[#0a3625] rounded-2xl flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform"><i data-lucide="book-open-check" style="width:44px;height:44px;color:#ccda47;"></i>
+         </div>
+         <h3 class="font-senja text-4xl text-[#0a3625] mb-2">Ayo Pelajari Materi</h3>
+         <p class="font-materi text-lg text-[#0a3625] mb-4">Pelajari konjungsi antarkalimat dan cerita bergambar secara lengkap!</p>
+         <div class="inline-flex items-center gap-2 font-hand text-lg bg-[#0a3625] text-[#ccda47] px-4 py-2 rounded-full">
+          Mulai Belajar <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+         </div>
+        </div></button> <!-- Tugas card --> <button id="btn-tugas" class="bg-[#0a3625] rounded-3xl p-8 card-shadow text-left group relative overflow-hidden transition-transform hover:-translate-y-2">
+        <div class="absolute -top-6 -right-6 w-32 h-32 bg-[#ccda47] rounded-full opacity-20"></div>
+        <div class="relative">
+         <div class="w-20 h-20 bg-[#ccda47] rounded-2xl flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform"><i data-lucide="clipboard-list" style="width:44px;height:44px;color:#0a3625;"></i>
+         </div>
+         <h3 class="font-senja text-4xl text-[#ccda47] mb-2">Mulai Mengerjakan Tugas</h3>
+         <p class="font-materi text-lg text-[#ccda47] mb-4">10 pilihan ganda + 5 isian singkat. Tunjukkan kemampuanmu!</p>
+         <div class="inline-flex items-center gap-2 font-hand text-lg bg-[#ccda47] text-[#0a3625] px-4 py-2 rounded-full">
+          Kerjakan Tugas <i data-lucide="pencil" style="width:18px;height:18px;"></i>
+         </div>
+        </div></button>
+      </div><!-- Decorative motivation -->
+      <div class="mt-10 bg-white border-3 border-[#0a3625] rounded-2xl p-6 card-shadow-wattle text-center max-w-2xl mx-auto" style="border:3px solid var(--bottle);">
+       <p class="font-senja text-2xl text-[#0a3625]">🌟 "Belajar adalah jembatan menuju masa depan yang cerah!" 🌟</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- ================= MATERI ================= -->
+   <section id="screen-materi" class="screen h-full w-full overflow-auto" style="background: var(--cream);">
+    <div class="relative min-h-full w-full p-6 py-10"><!-- Top bar -->
+     <div class="max-w-4xl mx-auto flex items-center justify-between mb-6 flex-wrap gap-3"><button class="nav-beranda btn-wattle font-hand text-lg px-4 py-2 rounded-xl flex items-center gap-2"> <i data-lucide="arrow-left" style="width:20px;height:20px;"></i> Beranda </button>
+      <div class="font-senja text-2xl md:text-3xl text-[#0a3625]">
+       📘 Materi Pembelajaran
+      </div>
+     </div>
+     <div class="max-w-4xl mx-auto space-y-8"><!-- Header materi -->
+      <div class="bg-[#0a3625] rounded-3xl p-8 text-center card-shadow-wattle">
+       <div class="font-senja text-[#ccda47] text-3xl md:text-4xl mb-2">
+        Bab: Asal-Usul
+       </div>
+       <div class="font-materi text-white text-xl">
+        Konjungsi Antarkalimat &amp; Cerita Bergambar
+       </div>
+       <div class="mt-4 inline-block bg-[#ccda47] text-[#0a3625] px-4 py-1 rounded-full font-hand text-sm">
+        Kelas 4 SD • Bahasa Indonesia
+       </div>
+      </div><!-- Tujuan Pembelajaran -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-[#ccda47] rounded-xl flex items-center justify-center border-2 border-[#0a3625]"><i data-lucide="target" style="width:28px;height:28px;color:#0a3625;"></i>
+        </div>
+        <h3 class="font-senja text-3xl text-[#0a3625]">Tujuan Pembelajaran</h3>
+       </div>
+       <p class="font-materi text-lg text-[#0a3625] leading-relaxed">Siswa dapat <b>menggunakan kaidah kebahasaan konjungsi antarkalimat</b> untuk <b>menyusun cerita berdasarkan gambar seri</b> dengan tepat dan runtut.</p>
+      </div><!-- A. Pengertian Konjungsi -->
+      <div class="bg-[#fdfaf0] rounded-2xl p-6 md:p-8 card-shadow">
+       <h3 class="font-senja text-3xl text-[#0a3625] mb-3 flex items-center gap-2"><span class="bg-[#ccda47] w-10 h-10 rounded-full inline-flex items-center justify-center border-2 border-[#0a3625] text-xl">A</span> Apa itu Konjungsi Antarkalimat?</h3>
+       <p class="font-materi text-lg text-[#0a3625] leading-relaxed mb-3"><b>Konjungsi antarkalimat</b> adalah <b>kata penghubung</b> yang menghubungkan <b>kalimat satu dengan kalimat yang lain</b>. Konjungsi ini selalu diletakkan di <b>awal kalimat kedua</b> dan ditulis dengan <b>huruf kapital</b>, serta diikuti dengan <b>tanda koma (,)</b>.</p>
+       <div class="bg-[#ccda47] border-2 border-[#0a3625] rounded-xl p-4 font-materi text-lg text-[#0a3625]">
+        ✏️ <b>Contoh:</b> Dito rajin belajar setiap hari. <u>Oleh karena itu,</u> ia mendapat nilai yang bagus.
+       </div>
+      </div><!-- B. Jenis konjungsi -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow">
+       <h3 class="font-senja text-3xl text-[#0a3625] mb-4 flex items-center gap-2"><span class="bg-[#ccda47] w-10 h-10 rounded-full inline-flex items-center justify-center border-2 border-[#0a3625] text-xl">B</span> Jenis-Jenis Konjungsi Antarkalimat</h3>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-[#fdfaf0] border-2 border-[#0a3625] rounded-xl p-4">
+         <div class="font-senja text-xl text-[#0a3625]">
+          1. Menyatakan Kelanjutan/Tambahan
+         </div>
+         <div class="font-hand text-[#0a3625] my-1">
+          Kata: <b>Selain itu, Kemudian, Lalu, Setelah itu</b>
+         </div>
+         <div class="font-materi text-[#0a3625]">
+          Contoh: Rani menyapu halaman. <u>Setelah itu,</u> ia menyiram bunga.
+         </div>
+        </div>
+        <div class="bg-[#fdfaf0] border-2 border-[#0a3625] rounded-xl p-4">
+         <div class="font-senja text-xl text-[#0a3625]">
+          2. Menyatakan Pertentangan
+         </div>
+         <div class="font-hand text-[#0a3625] my-1">
+          Kata: <b>Akan tetapi, Namun, Sebaliknya</b>
+         </div>
+         <div class="font-materi text-[#0a3625]">
+          Contoh: Adik belajar dengan giat. <u>Akan tetapi,</u> nilainya belum memuaskan.
+         </div>
+        </div>
+        <div class="bg-[#fdfaf0] border-2 border-[#0a3625] rounded-xl p-4">
+         <div class="font-senja text-xl text-[#0a3625]">
+          3. Menyatakan Akibat/Kesimpulan
+         </div>
+         <div class="font-hand text-[#0a3625] my-1">
+          Kata: <b>Oleh karena itu, Oleh sebab itu, Dengan demikian</b>
+         </div>
+         <div class="font-materi text-[#0a3625]">
+          Contoh: Hari hujan deras. <u>Oleh karena itu,</u> kami tidak jadi bermain bola.
+         </div>
+        </div>
+        <div class="bg-[#fdfaf0] border-2 border-[#0a3625] rounded-xl p-4">
+         <div class="font-senja text-xl text-[#0a3625]">
+          4. Menyatakan Sebab
+         </div>
+         <div class="font-hand text-[#0a3625] my-1">
+          Kata: <b>Sebab itu</b>
+         </div>
+         <div class="font-materi text-[#0a3625]">
+          Contoh: Budi lupa membawa payung. <u>Sebab itu,</u> ia kehujanan.
+         </div>
+        </div>
+        <div class="bg-[#fdfaf0] border-2 border-[#0a3625] rounded-xl p-4">
+         <div class="font-senja text-xl text-[#0a3625]">
+          5. Menyatakan Kebalikan
+         </div>
+         <div class="font-hand text-[#0a3625] my-1">
+          Kata: <b>Sebaliknya</b>
+         </div>
+         <div class="font-materi text-[#0a3625]">
+          Contoh: Kakak suka sayuran. <u>Sebaliknya,</u> adik tidak menyukainya.
+         </div>
+        </div>
+        <div class="bg-[#fdfaf0] border-2 border-[#0a3625] rounded-xl p-4">
+         <div class="font-senja text-xl text-[#0a3625]">
+          6. Menyatakan Penegasan
+         </div>
+         <div class="font-hand text-[#0a3625] my-1">
+          Kata: <b>Bahkan, Malahan</b>
+         </div>
+         <div class="font-materi text-[#0a3625]">
+          Contoh: Ia pandai bermain piano. <u>Bahkan,</u> ia juga bisa bermain gitar.
+         </div>
+        </div>
+       </div>
+      </div><!-- C. Cerita bergambar -->
+      <div class="bg-[#fdfaf0] rounded-2xl p-6 md:p-8 card-shadow">
+       <h3 class="font-senja text-3xl text-[#0a3625] mb-3 flex items-center gap-2"><span class="bg-[#ccda47] w-10 h-10 rounded-full inline-flex items-center justify-center border-2 border-[#0a3625] text-xl">C</span> Cerita Bergambar (Cergam)</h3>
+       <p class="font-materi text-lg text-[#0a3625] leading-relaxed mb-3"><b>Cerita bergambar</b> adalah cerita yang disusun berdasarkan <b>gambar seri</b> (rangkaian gambar yang berurutan). Setiap gambar menunjukkan peristiwa yang saling berhubungan, sehingga membentuk sebuah cerita yang utuh.</p>
+       <div class="bg-white border-2 border-[#0a3625] rounded-xl p-4 font-materi text-lg text-[#0a3625]"><b>Langkah-langkah menyusun cerita dari gambar seri:</b>
+        <ol class="list-decimal ml-6 mt-2 space-y-1">
+         <li>Amati setiap gambar dengan teliti.</li>
+         <li>Tentukan tokoh, tempat, dan peristiwa di tiap gambar.</li>
+         <li>Urutkan gambar sesuai alur (awal → tengah → akhir).</li>
+         <li>Susun kalimat cerita untuk tiap gambar.</li>
+         <li><b>Gunakan konjungsi antarkalimat</b> agar cerita runtut dan padu.</li>
+        </ol>
+       </div>
+      </div><!-- D. Contoh cerita seri dengan gambar -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow">
+       <h3 class="font-senja text-3xl text-[#0a3625] mb-5 flex items-center gap-2"><span class="bg-[#ccda47] w-10 h-10 rounded-full inline-flex items-center justify-center border-2 border-[#0a3625] text-xl">D</span> Contoh: "Asal-Usul Pohon Mangga di Halaman"</h3>
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5"><!-- Scene 1 -->
+        <div class="story-panel">
+         <div class="scene-bg h-32 relative flex items-end justify-center"><!-- sun -->
+          <div class="absolute top-2 right-2 w-8 h-8 bg-yellow-300 rounded-full border-2 border-yellow-500"></div><!-- boy -->
+          <svg width="60" height="70" viewbox="0 0 60 70" class="mb-2"><circle cx="30" cy="18" r="10" fill="#ffdbac" stroke="#0a3625" stroke-width="2" /> <rect x="22" y="28" width="16" height="22" fill="#ccda47" stroke="#0a3625" stroke-width="2" /> <rect x="23" y="50" width="6" height="14" fill="#0a3625" /> <rect x="31" y="50" width="6" height="14" fill="#0a3625" /> <circle cx="50" cy="40" r="4" fill="#ff9800" stroke="#0a3625" stroke-width="1.5" />
+          </svg>
+         </div>
+         <div class="p-3 font-materi text-sm text-[#0a3625]"><b>Gambar 1:</b> Ari memakan buah mangga di halaman rumah.
+         </div>
+        </div><!-- Scene 2 -->
+        <div class="story-panel">
+         <div class="scene-bg h-32 relative flex items-end justify-center"><!-- hand tossing seed -->
+          <svg width="80" height="70" viewbox="0 0 80 70"><circle cx="20" cy="20" r="8" fill="#ffdbac" stroke="#0a3625" stroke-width="2" /> <rect x="14" y="28" width="12" height="20" fill="#ccda47" stroke="#0a3625" stroke-width="2" /> <ellipse cx="55" cy="30" rx="5" ry="8" fill="#8b4513" stroke="#0a3625" stroke-width="1.5" transform="rotate(30 55 30)" /> <path d="M 30 30 Q 45 20 55 30" stroke="#0a3625" stroke-width="2" stroke-dasharray="3,3" fill="none" />
+          </svg>
+         </div>
+         <div class="p-3 font-materi text-sm text-[#0a3625]"><b>Gambar 2:</b> Ari membuang biji mangga ke tanah.
+         </div>
+        </div><!-- Scene 3 -->
+        <div class="story-panel">
+         <div class="scene-bg h-32 relative flex items-end justify-center"><!-- small sprout -->
+          <svg width="60" height="60" viewbox="0 0 60 60" class="mb-1"><ellipse cx="30" cy="52" rx="20" ry="4" fill="#6b3410" /> <path d="M 30 50 Q 30 40 28 32" stroke="#0a3625" stroke-width="2" fill="none" /> <ellipse cx="24" cy="32" rx="7" ry="4" fill="#4caf50" stroke="#0a3625" stroke-width="1.5" /> <ellipse cx="34" cy="28" rx="7" ry="4" fill="#4caf50" stroke="#0a3625" stroke-width="1.5" />
+          </svg>
+         </div>
+         <div class="p-3 font-materi text-sm text-[#0a3625]"><b>Gambar 3:</b> Biji tumbuh menjadi tunas kecil.
+         </div>
+        </div><!-- Scene 4 -->
+        <div class="story-panel">
+         <div class="scene-bg h-32 relative flex items-end justify-center"><!-- big tree with mangoes -->
+          <svg width="80" height="80" viewbox="0 0 80 80" class="mb-0"><rect x="36" y="45" width="8" height="28" fill="#8b4513" stroke="#0a3625" stroke-width="2" /> <circle cx="40" cy="35" r="22" fill="#4caf50" stroke="#0a3625" stroke-width="2" /> <circle cx="32" cy="30" r="3" fill="#ff9800" stroke="#0a3625" stroke-width="1" /> <circle cx="48" cy="32" r="3" fill="#ff9800" stroke="#0a3625" stroke-width="1" /> <circle cx="40" cy="42" r="3" fill="#ff9800" stroke="#0a3625" stroke-width="1" /> <circle cx="50" cy="24" r="3" fill="#ff9800" stroke="#0a3625" stroke-width="1" />
+          </svg>
+         </div>
+         <div class="p-3 font-materi text-sm text-[#0a3625]"><b>Gambar 4:</b> Pohon tumbuh besar dan berbuah lebat.
+         </div>
+        </div>
+       </div><!-- Paragraf cerita -->
+       <div class="paper rounded-xl p-6 pl-14 font-materi text-lg text-[#0a3625] leading-loose">
+        Suatu sore, Ari duduk di halaman sambil memakan buah mangga kesukaannya. <b class="bg-[#ccda47] px-1">Setelah itu,</b> ia membuang biji mangga begitu saja ke tanah. Beberapa minggu kemudian, biji itu mulai tumbuh menjadi tunas kecil. <b class="bg-[#ccda47] px-1">Kemudian,</b> tunas tersebut berkembang menjadi pohon kecil. Ari rajin menyiramnya setiap pagi. <b class="bg-[#ccda47] px-1">Oleh karena itu,</b> pohon itu tumbuh subur. Bertahun-tahun kemudian, pohon mangga menjadi besar dan berbuah lebat. <b class="bg-[#ccda47] px-1">Bahkan,</b> buahnya sering dibagikan kepada tetangga.
+       </div>
+      </div><!-- Rangkuman -->
+      <div class="bg-[#0a3625] rounded-2xl p-6 md:p-8 card-shadow-wattle">
+       <h3 class="font-senja text-3xl text-[#ccda47] mb-3 flex items-center gap-2"><i data-lucide="lightbulb" style="width:28px;height:28px;color:#ccda47;"></i> Rangkuman</h3>
+       <ul class="font-materi text-lg text-white space-y-2 list-disc ml-6">
+        <li>Konjungsi antarkalimat menghubungkan kalimat satu dengan kalimat lain.</li>
+        <li>Diletakkan di awal kalimat, huruf kapital, lalu diikuti tanda koma.</li>
+        <li>Contoh: <span class="text-[#ccda47]">Oleh karena itu, Selain itu, Akan tetapi, Kemudian, Bahkan, Sebaliknya</span>.</li>
+        <li>Gambar seri membantu kita menyusun cerita runtut dengan bantuan konjungsi.</li>
+       </ul>
+      </div>
+      <div class="text-center pt-4 pb-6"><button id="btn-ke-tugas" class="btn-wattle font-senja text-3xl px-8 py-3 rounded-2xl inline-flex items-center gap-3"> Lanjut ke Tugas <i data-lucide="arrow-right" style="width:28px;height:28px;"></i> </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- ================= TUGAS ================= -->
+   <section id="screen-tugas" class="screen h-full w-full overflow-auto" style="background: var(--cream);">
+    <div class="relative min-h-full w-full p-6 py-10"><!-- top nav -->
+     <div class="max-w-4xl mx-auto flex items-center justify-between mb-6 flex-wrap gap-3"><button class="nav-beranda btn-wattle font-hand text-lg px-4 py-2 rounded-xl flex items-center gap-2"> <i data-lucide="arrow-left" style="width:20px;height:20px;"></i> Beranda </button>
+      <div class="font-senja text-2xl md:text-3xl text-[#0a3625]">
+       📝 Lembar Tugas
+      </div>
+     </div>
+     <div class="max-w-4xl mx-auto"><!-- Instruksi -->
+      <div class="bg-[#0a3625] rounded-3xl p-6 md:p-8 card-shadow-wattle mb-6">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 bg-[#ccda47] rounded-xl flex items-center justify-center border-2 border-[#0a3625]"><i data-lucide="info" style="width:28px;height:28px;color:#0a3625;"></i>
+        </div>
+        <h3 class="font-senja text-3xl text-[#ccda47]">Petunjuk Pengerjaan</h3>
+       </div>
+       <ol class="font-materi text-lg text-white space-y-2 list-decimal ml-6">
+        <li>Bacalah setiap soal dengan cermat dan teliti.</li>
+        <li>Bagian I terdiri dari <b>10 soal pilihan ganda</b> (termasuk 2 soal HOTS 🧠).</li>
+        <li>Bagian II terdiri dari <b>5 soal isian singkat</b>.</li>
+        <li>Pilihlah jawaban pilihan ganda dengan mengklik pilihan yang paling tepat.</li>
+        <li>Untuk isian singkat, tulislah jawabanmu pada kotak yang telah disediakan.</li>
+        <li>Jika sudah yakin, klik tombol <b>"Periksa Jawaban"</b> di bagian paling bawah.</li>
+       </ol><!-- Blinking instruction -->
+       <div class="mt-5 bg-[#ccda47] border-4 border-[#ccda47] rounded-2xl p-5 text-center">
+        <div class="blink-instruction font-senja text-2xl md:text-3xl text-[#0a3625] leading-tight">
+         ✍️ AYO TULIS JAWABAN SAJA DAN KERJAKAN DI BUKU TUGASMU! ✍️
+        </div>
+       </div>
+      </div><!-- BAGIAN I: PILIHAN GANDA -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow mb-6">
+       <h3 class="font-senja text-3xl text-[#0a3625] mb-1">Bagian I — Pilihan Ganda</h3>
+       <p class="font-hand text-[#0a3625] mb-5">Pilihlah salah satu jawaban yang paling tepat! (Soal bertanda 🧠 HOTS)</p>
+       <div id="mc-container" class="space-y-6"></div>
+      </div><!-- BAGIAN II: ISIAN SINGKAT -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow mb-6">
+       <h3 class="font-senja text-3xl text-[#0a3625] mb-1">Bagian II — Isian Singkat</h3>
+       <p class="font-hand text-[#0a3625] mb-5">Isilah titik-titik dengan jawaban singkat dan tepat!</p>
+       <div id="fill-container" class="space-y-5"></div>
+      </div><!-- Pesan Selamat Mengerjakan -->
+      <div class="bg-gradient-to-r from-[#ccda47] to-[#0a3625] rounded-3xl p-8 md:p-10 card-shadow-wattle text-center mt-8 mb-10">
+       <div class="font-senja text-4xl md:text-5xl text-white mb-3">
+        🎊 SELAMAT MENGERJAKAN! 🎊
+       </div>
+       <div class="font-materi text-xl md:text-2xl text-white leading-relaxed mb-4">
+        Bacalah soal dengan baik dan cermat. <br>
+         Tulislah nomor soal dan jawabanmu di <b>buku tugas</b> dengan rapi dan jelas.
+       </div>
+       <div class="flex justify-center gap-3 flex-wrap">
+        <div class="font-senja text-6xl">
+         ✏️
+        </div>
+        <div class="font-senja text-6xl">
+         📚
+        </div>
+        <div class="font-senja text-6xl">
+         ⭐
+        </div>
+       </div>
+       <p class="font-hand text-white text-lg mt-4 italic">Kerja keras sekarang, kesuksesan nanti! 💪</p>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <script>
+/* ======= Element SDK ======= */
+const defaultConfig = {
+  welcome_title: "Selamat Datang di",
+  task_number: "Tugas Daring 6",
+  task_date: "📅 Selasa, 28 April 2026",
+  subject_label: "Bahasa Indonesia",
+  chapter_label: "Bab: Asal-Usul",
+  start_button: "Ayo Mulai"
+};
+
+async function onConfigChange(config) {
+  document.getElementById('welcome-title').textContent = config.welcome_title || defaultConfig.welcome_title;
+  document.getElementById('task-number').textContent = config.task_number || defaultConfig.task_number;
+  document.getElementById('task-date').textContent = config.task_date || defaultConfig.task_date;
+  document.getElementById('subject-label').textContent = config.subject_label || defaultConfig.subject_label;
+  document.getElementById('chapter-label').textContent = config.chapter_label || defaultConfig.chapter_label;
+  document.getElementById('start-button-text').textContent = config.start_button || defaultConfig.start_button;
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange,
+    mapToCapabilities: () => ({
+      recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+      ["task_number", config.task_number || defaultConfig.task_number],
+      ["task_date", config.task_date || defaultConfig.task_date],
+      ["subject_label", config.subject_label || defaultConfig.subject_label],
+      ["chapter_label", config.chapter_label || defaultConfig.chapter_label],
+      ["start_button", config.start_button || defaultConfig.start_button]
+    ])
+  });
+}
+
+/* ======= Navigation ======= */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // refresh icons for newly shown content
+  setTimeout(() => { try { lucide.createIcons(); } catch(e){} }, 50);
+}
+
+document.getElementById('btn-start').addEventListener('click', () => showScreen('screen-beranda'));
+document.getElementById('btn-materi').addEventListener('click', () => showScreen('screen-materi'));
+document.getElementById('btn-tugas').addEventListener('click', () => showScreen('screen-tugas'));
+document.getElementById('btn-ke-tugas').addEventListener('click', () => showScreen('screen-tugas'));
+document.querySelectorAll('.nav-beranda').forEach(b => b.addEventListener('click', () => showScreen('screen-beranda')));
+document.querySelectorAll('.nav-home').forEach(b => b.addEventListener('click', () => showScreen('screen-dashboard')));
+
+/* ======= Questions Data ======= */
+const mcQuestions = [
+  {
+    q: "Kata berikut yang termasuk konjungsi antarkalimat adalah ...",
+    options: ["dan", "karena", "oleh karena itu", "atau"],
+    answer: 2
+  },
+  {
+    q: "Penulisan konjungsi antarkalimat yang benar adalah ...",
+    options: [
+      "oleh karena itu, ia rajin belajar.",
+      "Oleh karena itu ia rajin belajar.",
+      "Oleh karena itu, ia rajin belajar.",
+      "oleh Karena itu, ia rajin belajar."
+    ],
+    answer: 2
+  },
+  {
+    q: 'Kalimat: "Andi belajar dengan tekun. ... ia mendapat juara kelas." Konjungsi yang tepat adalah ...',
+    options: ["Akan tetapi,", "Oleh karena itu,", "Sebaliknya,", "Namun,"],
+    answer: 1
+  },
+  {
+    q: 'Konjungsi "Akan tetapi" berfungsi untuk menyatakan ...',
+    options: ["kelanjutan", "pertentangan", "sebab-akibat", "penegasan"],
+    answer: 1
+  },
+  {
+    q: 'Kalimat: "Rina menyapu halaman. ... ia menyiram bunga." Konjungsi yang paling tepat adalah ...',
+    options: ["Setelah itu,", "Akan tetapi,", "Sebaliknya,", "Bahkan,"],
+    answer: 0
+  },
+  {
+    q: 'Cerita yang disusun berdasarkan rangkaian gambar berurutan disebut ...',
+    options: ["puisi", "cerita bergambar (gambar seri)", "pantun", "dongeng"],
+    answer: 1
+  },
+  {
+    q: "🧠 (HOTS) Perhatikan gambar seri berikut: (1) Ani menanam biji. (2) Tumbuh tunas. (3) Pohon besar berbuah. Urutan cerita yang paling tepat menggunakan konjungsi antarkalimat adalah ...",
+    options: [
+      "Ani menanam biji. Pohon besar berbuah. Kemudian, tumbuh tunas.",
+      "Ani menanam biji. Kemudian, tumbuh tunas. Setelah itu, pohon besar berbuah.",
+      "Pohon besar berbuah. Kemudian, Ani menanam biji. Lalu, tumbuh tunas.",
+      "Tumbuh tunas. Ani menanam biji. Pohon besar berbuah."
+    ],
+    answer: 1
+  },
+  {
+    q: 'Kalimat: "Budi sudah berlatih keras. ..., ia kalah dalam lomba." Konjungsi yang tepat untuk menyatakan pertentangan adalah ...',
+    options: ["Oleh karena itu", "Selain itu", "Akan tetapi", "Setelah itu"],
+    answer: 2
+  },
+  {
+    q: 'Konjungsi antarkalimat "Bahkan" digunakan untuk menyatakan ...',
+    options: ["pertentangan", "sebab", "penegasan", "kelanjutan waktu"],
+    answer: 2
+  },
+  {
+    q: "🧠 (HOTS) Bacalah penggalan cerita: \"Dito membuang sampah sembarangan di sungai. ..., sungai itu menjadi tercemar dan banyak ikan mati.\" Konjungsi yang paling tepat untuk melengkapi cerita tersebut adalah ...",
+    options: ["Akan tetapi", "Selain itu", "Oleh karena itu", "Sebaliknya"],
+    answer: 2
+  }
+];
+
+const fillQuestions = [
+  { q: "Konjungsi yang digunakan untuk menghubungkan antarkalimat diletakkan di ... kalimat.", answer: ["awal"] },
+  { q: "Setelah konjungsi antarkalimat, harus diberi tanda baca ... (koma/titik).", answer: ["koma", "(,)", ","] },
+  { q: 'Kalimat: "Cuaca sangat panas. ..., kami tetap berangkat ke sekolah." Konjungsi yang tepat adalah ...', answer: ["akan tetapi", "namun"] },
+  { q: "Rangkaian gambar berurutan yang digunakan untuk menyusun cerita disebut gambar ...", answer: ["seri"] },
+  { q: 'Konjungsi "Oleh karena itu" digunakan untuk menyatakan ....', answer: ["akibat", "sebab-akibat", "kesimpulan", "akibat/kesimpulan"] }
+];
+
+/* ======= Render MC ======= */
+const mcContainer = document.getElementById('mc-container');
+mcQuestions.forEach((item, idx) => {
+  const qDiv = document.createElement('div');
+  qDiv.className = 'border-3 border-[#0a3625] rounded-2xl p-5 bg-[#fdfaf0]';
+  qDiv.style.border = '3px solid var(--bottle)';
+  qDiv.innerHTML = `
+    <div class="flex items-start gap-3 mb-3">
+      <div class="flex-shrink-0 w-10 h-10 bg-[#0a3625] text-[#ccda47] rounded-full flex items-center justify-center font-senja text-xl">${idx + 1}</div>
+      <div class="font-materi text-lg text-[#0a3625] flex-1">${item.q}</div>
+    </div>
+    <div class="space-y-2 ml-0 sm:ml-13" data-question="${idx}">
+      ${item.options.map((opt, i) => `
+        <button class="option-btn w-full text-left rounded-xl px-4 py-3 bg-white font-materi text-lg text-[#0a3625] flex items-center gap-3" data-option="${i}">
+          <span class="flex-shrink-0 w-8 h-8 rounded-full bg-[#ccda47] border-2 border-[#0a3625] flex items-center justify-center font-hand text-[#0a3625]">${String.fromCharCode(65+i)}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+  mcContainer.appendChild(qDiv);
+});
+
+mcContainer.addEventListener('click', (e) => {
+  const btn = e.target.closest('.option-btn');
+  if (!btn) return;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+});
+
+/* ======= Render Fill ======= */
+const fillContainer = document.getElementById('fill-container');
+fillQuestions.forEach((item, idx) => {
+  const qDiv = document.createElement('div');
+  qDiv.className = 'rounded-2xl p-5 bg-[#fdfaf0]';
+  qDiv.style.border = '3px solid var(--bottle)';
+  qDiv.innerHTML = `
+    <div class="flex items-start gap-3 mb-3">
+      <div class="flex-shrink-0 w-10 h-10 bg-[#ccda47] border-2 border-[#0a3625] text-[#0a3625] rounded-full flex items-center justify-center font-senja text-xl">${idx + 1}</div>
+      <label class="font-materi text-lg text-[#0a3625] flex-1" for="fill-${idx}">${item.q}</label>
+    </div>
+    <div class="ml-0 sm:ml-13">
+      <input id="fill-${idx}" type="text" class="answer-input" placeholder="Tulis jawabanmu di sini..." data-idx="${idx}" />
+    </div>
+  `;
+  fillContainer.appendChild(qDiv);
+});
+
+/* ======= Icons ======= */
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f3224d7c6da6d10',t:'MTc3NzMzODE3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
